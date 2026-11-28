@@ -64,7 +64,7 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="160" />
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="160" />
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Row="0" Grid.Column="0" Padding="0,7,0,0" Foreground="Blue"
@@ -77,7 +77,10 @@
                             TextWrapping="NoWrap"
                         />
 
-                        <Button Grid.Row="0" Grid.Column="2" Content="Set default URL"  Command="{x:Bind ViewModel.SetWebURLDefaultCommand}" />
+                        <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal">
+                            <Button Content="Set default"   Command="{x:Bind ViewModel.SetWebURLDefaultCommand}" />
+                            <Button Content="TEST"          Command="{x:Bind ViewModel.WebURLTestCommand}" />
+                        </StackPanel>
                     </Grid>
                 </Border>
                 

@@ -26,7 +26,15 @@ namespace AlertChangeIP.Classes
             return new IPAddress(bytes).ToString();
         }
 
-        public static T Clamp<T>(T value, T min, T max) where T : IComparable<T>
+        /// <summary>
+        /// Min-Max barrier 
+        /// </summary>
+        /// <typeparam name="T">Type of value</typeparam>
+        /// <param name="value">Value for check</param>
+        /// <param name="min">Minimal value</param>
+        /// <param name="max">Maximal value</param>
+        /// <returns></returns>
+        public static T Clamp<T>(T value, T min, T max) where T : IComparable<T>                                                
         {
             if (value.CompareTo(min) < 0) return min;
             if (value.CompareTo(max) > 0) return max;
@@ -55,7 +63,49 @@ namespace AlertChangeIP.Classes
                 Content             = message,
                 PrimaryButtonText   = primaryText,
                 CloseButtonText     = closeText,
-                XamlRoot            = frameworkElement.XamlRoot                                                                                                                                   
+                XamlRoot            = frameworkElement.XamlRoot                                                         // XamlRoot                                                                                                                                  
+            };
+
+            var answer = await dialog.ShowAsync();
+
+            return (answer == ContentDialogResult.Primary);
+        }
+
+        public static async Task<bool> ShowDialog_Message_Async(FrameworkElement frameworkElement, string message, string title = "Warning!", string closeText = "OK")      // frameworkElement -> ((FrameworkElement)window.Content).XamlRoot
+        {
+            ContentDialog dialog = new()
+            {
+                Title               = title,
+                Content             = message,
+                PrimaryButtonText   = null,
+                CloseButtonText     = closeText,
+                XamlRoot            = frameworkElement.XamlRoot
+            };
+
+            var answer = await dialog.ShowAsync();
+
+            return (answer == ContentDialogResult.Primary);
+        }
+
+        public static async Task<bool> ShowDialog_Message_Async(string message, string title = "Warning!", string closeText = "OK")      // frameworkElement -> ((FrameworkElement)window.Content).XamlRoot
+        {
+            var app = (App)Application.Current;
+            var win = app?.mainWindowInstance;
+
+            if (win == null)
+            {
+                throw new InvalidOperationException("ShowDialog_Message_Async: Main window instance is not available.");
+            }
+
+            XamlRoot root = ((FrameworkElement)win.Content).XamlRoot;
+
+            ContentDialog dialog = new()
+            {
+                Title               = title,
+                Content             = message,
+                PrimaryButtonText   = null,
+                CloseButtonText     = closeText,
+                XamlRoot            = root
             };
 
             var answer = await dialog.ShowAsync();

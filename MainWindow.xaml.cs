@@ -18,19 +18,25 @@ namespace AlertChangeIP
     public sealed partial class MainWindow : Window
     {        
         public MainWindow()
-        {            
+        {
+            Console.WriteLine("before MainWindow.InitializeComponent");
             InitializeComponent();
+            Console.WriteLine("after MainWindow.InitializeComponent");
 
             ExtendsContentIntoTitleBar = true;
             SetTitleBar(AppTitleBar);
             AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
+
+            Console.WriteLine("MainWindow.AppWindow.SetIcon");
             AppWindow.SetIcon("Assets/AppIcon.ico");
 
+            Console.WriteLine("MainWindow.GetWindowHandle");
             var hwnd = WindowNative.GetWindowHandle(this);
             var windowId = Microsoft.UI.Win32Interop.GetWindowIdFromWindow(hwnd);
 
             _appWindow = AppWindow.GetFromWindowId(windowId);
 
+            Console.WriteLine("MainWindow.TrayCommand");
             this.Closed += OnClosed;
             RestoreFromTrayCommand = new RelayCommand(RestoreFromTray);                                                                         // for tray icon click event, H.NotifyIcon extension will keep the application running in the background
             ExitAppTrayCommand     = new RelayCommand(ExitAppFromTray);                                                                                 // for tray icon click event, H.NotifyIcon extension will exit the application 

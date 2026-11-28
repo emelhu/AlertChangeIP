@@ -26,7 +26,7 @@ namespace AlertChangeIP.Classes
         public          AppModeEnum     AppMode { get { return _appMode; } set { _appMode = value; handleWindowClose = (value == AppModeEnum.Loop); } }                                                
         public static   AppModeEnum     AppModeDefault  = AppModeEnum.Ask;
 
-        public const    string          DefaultWebURL = "https://api.ipify.org";
+        public const    string          DefaultWebURL = "https://api.ipify.org|T";
         public          string          WebURL { get; set; } = DefaultWebURL;                                                   // { get; set; } to JasonSerializer
 
         public bool     handleWindowClose       = true;                                                                         // Not saved, set by AppMode property & MainWindow UI, used in MainWindow.Closed() to determine Tray icon behavior 
@@ -41,15 +41,19 @@ namespace AlertChangeIP.Classes
 
         public static readonly List<string> WebURLList = new()
         {
-            "https://api.ipify.org",
-            "https://checkip.amazonaws.com",
-            "https://ifconfig.me/ip",
-            "https://icanhazip.com",
-            "https://ipecho.net/plain",
-            "https://ident.me",
-            "https://myexternalip.com/raw",
-            "https://wtfismyip.com/text",
-            "https://ipinfo.io/ip"
+            "https://api.ipify.org|T",                                                                                          // Get TEXT response from the URL, e.g., "
+            "https://api.ipify.org?format=json|J|ip",                                                                           // Get JSON response from the URL, e.g., {"ip":", ....}
+            "<hostname>|P",                                                                                                     // Get PING response from the URL, e.g.,
+            "<hostname>|H",                                                                                                     // Get HOSTNAME response from the URL, e.g.,
+            "https://checkip.amazonaws.com|T",
+            "https://ifconfig.me/ip|T",
+            "https://ifconfig.me/all.json|J|ip_addr",
+            "https://icanhazip.com|T",
+            "https://ipecho.net/plain|T",
+            "https://4.ident.me|T",
+            "https://myexternalip.com/raw|T",
+            "https://wtfismyip.com/text|T",
+            "https://ipinfo.io/ip|T"
         };    
         
         private void Load()

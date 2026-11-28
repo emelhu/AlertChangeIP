@@ -11,6 +11,8 @@ using System.Xml.Linq;
 
 namespace AlertChangeIP.Classes
 {
+    using AlertChangeIP.Classes;
+
     public partial class AppParamsVM : ObservableObject 
     {
         #region Fields 
@@ -22,6 +24,27 @@ namespace AlertChangeIP.Classes
         {
             WebURL = AppParams.DefaultWebURL;
             OnPropertyChanged(nameof(WebURL));
+        }
+
+        [RelayCommand] public async Task WebURLTest()
+        {
+            try
+            { 
+                var ip = IPService.GetPublicIP(WebURL);
+
+                if (ip is null)
+                {
+                    await Helper.ShowDialog_Message_Async("No IP address returned from the service.", "Web URL Test");
+                }
+                else
+                {
+                    await Helper.ShowDialog_Message_Async($"IP address returned from the service: {ip}", "Web URL Test");
+                }
+            }
+            catch (Exception ex)
+            {
+                await Helper.ShowDialog_Message_Async(ex.Message, "Web URL Test exception!");
+            }
         }
 
         [NotifyPropertyChangedFor(nameof(WebURLList))]
